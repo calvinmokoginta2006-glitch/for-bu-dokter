@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Alicia Maukar ❤️</title>
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+background:linear-gradient(270deg,#ff9ecf,#ffd6ec,#d6a4ff,#a0c4ff,#b5fffc,#fffb99);
+background-size:1000% 1000%;
+animation:bgMove 20s infinite alternate;
+}
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+.page{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+transition:1s;
+}
+.hidden{display:none;}
+.title{
+font-size:clamp(40px,8vw,55px);
+color:white;
+text-shadow:0 0 40px hotpink,0 0 60px violet;
+}
+.button-open{
+margin-top:20px;
+padding:15px 40px;
+font-size:24px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+color:white;
+background:#ff4da6;
+box-shadow:0 0 20px pink;
+}
+.envelope{
+font-size:150px;
+cursor:pointer;
+transition:0.7s;
+text-shadow:0 0 20px #fff,0 0 60px red;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+.envelope.open{
+transform:scale(1.5) rotate(20deg);
+opacity:0;
+}
+.letter{
+position:relative;
+width:650px;
+max-width:90%;
+background:#fff8f3;
+padding:50px;
+border-radius:20px;
+box-shadow:0 30px 80px rgba(0,0,0,0.5);
+background-image:repeating-linear-gradient(white,white 28px,#ffd6e7 29px);
+animation:zoomIn 1.5s;
+}
+@keyframes zoomIn{
+from{transform:scale(0.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+.letter span{
+display:block;
+text-align:center;
+font-size:30px;
+}
+p{font-size:20px;line-height:1.8;color:#444;}
+.choice button{
+padding:15px 40px;
+margin:20px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+#yes{background:#ff4da6;color:white;box-shadow:0 0 20px pink;}
+#no{background:#eee;box-shadow:0 0 15px gray;}
+#no:hover{transform:scale(1.1);}
+#msg{font-size:20px;text-shadow:0 0 20px black;}
+/* floating hearts & sparkles */
+.floating{
+position:fixed;
+animation:fall linear infinite;
+opacity:0.9;
+pointer-events:none;
+}
+@keyframes fall{
+from{transform:translateY(-15vh);}
+to{transform:translateY(110vh);}
+}
+.sparkle{
+position:fixed;
+border-radius:50%;
+background:white;
+animation:twinkle 1.5s infinite;
+pointer-events:none;
+}
+@keyframes twinkle{
+0%,100%{opacity:0;}
+50%{opacity:1;}
+}
+.confetti{
+position:fixed;
+border-radius:50%;
+animation:confettiFall linear infinite;
+pointer-events:none;
+}
+@keyframes confettiFall{
+0%{transform:translateY(-10vh) rotate(0deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* fireworks particles */
+.firework-particle{
+	position:fixed;
+	width:8px;
+	height:8px;
+	border-radius:50%;
+	pointer-events:none;
+	transform:translate(-50%,-50%);
+	will-change:transform,opacity;
+	animation:fireworks 900ms ease-out forwards;
+}
+@keyframes fireworks{
+	to{opacity:0; transform:translate(var(--dx), var(--dy)) scale(0.6);}
+}
+
+/* big pulsing love */
+.big-love{
+	position:fixed;
+	right:6%;
+	left:auto;
+	top:50%;
+	transform:translateY(-50%) scale(0);
+	font-size:100px;
+	pointer-events:none;
+	text-shadow:0 0 40px pink,0 0 80px red;
+	animation:pop 1200ms cubic-bezier(.2,.9,.2,1) forwards;
+}
+@keyframes pop{
+ 0%{transform:translate(-50%,-50%) scale(0);opacity:0}
+ 60%{transform:translate(-50%,-50%) scale(1.25);opacity:1}
+ 100%{transform:translate(-50%,-50%) scale(1);opacity:1}
+}
+@keyframes pulse{
+ 0%{transform:translate(-50%,-50%) scale(1)}
+ 50%{transform:translate(-50%,-50%) scale(1.05)}
+ 100%{transform:translate(-50%,-50%) scale(1)}
+}
+
+/* final text spacing so big-love doesn't overlap */
+#finalText{
+	display:inline-block;
+	max-width:72%;
+	padding-right:180px; /* reserve space for the decorative heart */
+	text-align:center;
+}
+
+@media (max-width:600px){
+	.big-love{ right:4%; font-size:64px; top:30%; }
+	#finalText{ padding-right:80px; font-size:18px; max-width:84%; }
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+<div class="title">Haii Alicia Maukar ❤️</div>
+<button class="button-open" onclick="next(2)">Please Open ❤️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="p2">
+<div class="envelope" id="env" onclick="openEnv()">💌</div>
+<p style="color:white">Click the envelope</p>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="p3">
+<div class="letter">
+<span>🌸💖🌹</span>
+<p>
+From the first time I talked to you, something about you felt different.
+You have this way of making everything feel calmer, lighter, and warmer.
+</p>
+<p>
+I want u to know that you very special to me, and that make me so much happier.
+</p>
+<p>
+Would you like to be my girlfriend? it's okey if not hehe ❤️
+</p>
+<span>🌸💖🌹</span>
+<button onclick="next(4)">Continue</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="p4">
+<h2 style="color:white">So… what do you think? 🙂</h2>
+<div class="choice">
+<button id="yes" onclick="yes()">YES ❤️</button>
+<button id="no" onclick="no()">NO 😅</button>
+</div>
+<h3 id="msg" style="color:white"></h3>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page hidden" id="p5">
+<h1 id="finalText" style="color:white;text-shadow:0 0 40px pink;"></h1>
+</div>
+
+<script>
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+document.getElementById("p"+n).classList.remove("hidden");
+}
+
+/* envelope */
+function openEnv(){
+document.getElementById("env").classList.add("open");
+setTimeout(()=>next(3),700);
+}
+
+/* floating hearts, emoji, sparkle */
+function spawnFloat(){
+const s=["💖","💕","🌸","🌹","✨","🌟","💘","💝"];
+let e=document.createElement("div");
+e.className="floating";
+e.innerHTML=s[Math.floor(Math.random()*s.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(20+Math.random()*35)+"px";
+e.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),10000);
+}
+setInterval(spawnFloat,100);
+
+/* sparkle */
+function sparkle(){
+let s=document.createElement("div");
+s.className="sparkle";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.width=(5+Math.random()*5)+"px";
+s.style.height=(5+Math.random()*5)+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),2000);
+}
+setInterval(sparkle,150);
+
+/* confetti */
+function confetti(){
+const colors=["#ff4da6","#ffcc00","#00ffee","#ff77ff","#ff8866","#88ff88"];
+let c=document.createElement("div");
+c.className="confetti";
+c.style.setProperty("--conf-color",colors[Math.floor(Math.random()*colors.length)]);
+c.style.left=Math.random()*100+"vw";
+c.style.width=(5+Math.random()*5)+"px";
+c.style.height=(5+Math.random()*5)+"px";
+c.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),6000);
+}
+setInterval(confetti,200);
+
+/* FIREWORKS & BIG LOVE */
+function spawnFireworkAt(x,y){
+	const colors=["#ff4da6","#ffd700","#00ffee","#ff77ff","#ff8866","#88ff88","#ffffff"];
+	const count = 20;
+	for(let i=0;i<count;i++){
+		let p = document.createElement('div');
+		p.className = 'firework-particle';
+		let color = colors[Math.floor(Math.random()*colors.length)];
+		p.style.background = color;
+		// random direction
+		let angle = Math.random()*Math.PI*2;
+		let dist = 40 + Math.random()*160; // px
+		let dx = Math.cos(angle)*dist + 'px';
+		let dy = Math.sin(angle)*dist + 'px';
+		p.style.left = x + 'px';
+		p.style.top = y + 'px';
+		p.style.setProperty('--dx', dx);
+		p.style.setProperty('--dy', dy);
+		p.style.animationDuration = (700 + Math.random()*700) + 'ms';
+		document.body.appendChild(p);
+		setTimeout(()=>p.remove(),1200);
+	}
+}
+
+function spawnFireworks(duration=4000, interval=300){
+	const start = Date.now();
+	const timer = setInterval(()=>{
+		const now = Date.now();
+		if(now - start > duration){ clearInterval(timer); return; }
+		// random position in upper half of viewport
+		const x = Math.random()*window.innerWidth;
+		const y = 80 + Math.random()*(window.innerHeight*0.5);
+		spawnFireworkAt(x,y);
+	}, interval);
+}
+
+function showBigLove(){
+	// remove existing if any
+	let existing = document.querySelector('.big-love');
+	if(existing) existing.remove();
+	let b = document.createElement('div');
+	b.className = 'big-love';
+	b.innerHTML = '💖';
+	document.body.appendChild(b);
+	// add a gentle pulse after pop animation
+	setTimeout(()=>{
+		b.style.animation = 'none';
+		b.style.animation = 'pulse 1000ms ease-in-out infinite';
+	},1200);
+	// auto-remove after some time
+	setTimeout(()=>{ if(b) b.remove(); },9000);
+}
+
+/* NO button */
+let texts=[
+"Are you sure? 🥺",
+"Think again…",
+"Maybe try YES 😏",
+"Don't break my heart 😭"
+];
+let i=0;
+let scale=1;
+function no(){
+let btn=document.getElementById("no");
+scale-=0.2;
+if(scale<0.5) scale=1;
+btn.style.transform="scale("+scale+")";
+btn.style.opacity=scale;
+if(i<texts.length){
+document.getElementById("msg").innerText=texts[i];
+i++;
+}
+}
+
+// YES fireworks
+function yes(){
+	next(5);
+	// tampilkan kalimat terima kasih di halaman final
+	let finalText = document.getElementById("finalText");
+	finalText.innerText = "Thank you for saying yes. I hope you feel comfortable, loved, and compatible with me.";
+
+	// floating hearts selama final page
+	for(let i=0;i<100;i++){
+		setTimeout(()=>{
+			let e=document.createElement("div");
+			e.className="floating";
+			e.innerHTML="❤️";
+			e.style.left=Math.random()*100+"vw";
+			e.style.fontSize=(30+Math.random()*30)+"px";
+			document.body.appendChild(e);
+			setTimeout(()=>e.remove(),4000);
+		},i*50);
+	}
+
+	// spawn some confetti particles as well
+	for(let j=0;j<30;j++){
+		setTimeout(confetti, j*100);
+	}
+
+	// fireworks and big love
+	spawnFireworks(4500, 300);
+	showBigLove();
+}
+</script>
+</body>
+</html>
